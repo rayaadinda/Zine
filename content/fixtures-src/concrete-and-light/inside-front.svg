@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Concrete &amp; Light — Inside Front Cover</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#FAF9F6"/>
+  
+      <!-- Vertical Swiss structural rule -->
+      <line x1="94" y1="68" x2="94" y2="978" stroke="rgba(18,18,17,0.12)" stroke-width="0.75"/>
+      <!-- Minimalist architectural section elevation schematic -->
+      <g transform="translate(132, 118)" stroke="#121211" fill="none" stroke-width="0.85" opacity="0.65">
+        <rect x="0" y="0" width="96" height="60"/>
+        <line x1="0" y1="22" x2="96" y2="22"/>
+        <line x1="34" y1="22" x2="34" y2="60"/>
+        <line x1="68" y1="0" x2="68" y2="60"/>
+        <line x1="0" y1="60" x2="96" y2="0" stroke="#B84A39" stroke-width="0.9"/>
+      </g>
+      <g transform="translate(132, 650)">
+        <circle cx="3" cy="-24" r="3" fill="#B84A39"/>
+        <text x="0" y="0" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="0.14em">CONCRETE &amp; LIGHT — ISSUE 02</text>
+        <text x="0" y="24" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">Architectural light and shadow studies across postwar European plazas.</text>
+        <line x1="0" y1="50" x2="480" y2="50" stroke="rgba(18,18,17,0.14)" stroke-width="0.75"/>
+        <text x="0" y="82" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.12em">FORMAT</text>
+        <text x="140" y="82" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#121211" text-anchor="start" letter-spacing="0em">ISO 216 A4 (210 × 297 mm)</text>
+        <text x="0" y="108" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.12em">STOCK</text>
+        <text x="140" y="108" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#121211" text-anchor="start" letter-spacing="0em">150gsm Archival Matte White</text>
+        <text x="0" y="134" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.12em">CAMERA &amp; FILM</text>
+        <text x="140" y="134" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#121211" text-anchor="start" letter-spacing="0em">Leica M6 · 35mm Summicron · Ilford HP5 400</text>
+        <text x="0" y="160" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.12em">LOCATIONS</text>
+        <text x="140" y="160" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#121211" text-anchor="start" letter-spacing="0em">Berlin · Zurich · London Barbican</text>
+        <line x1="0" y1="194" x2="480" y2="194" stroke="rgba(18,18,17,0.12)" stroke-width="0.75"/>
+        <text x="0" y="224" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">Edition 02 of Monolith Press. Printed in Zurich, Spring 2026.</text>
+      </g>
+    
+</svg>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Concrete &amp; Light — Page 08</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="cl-08-w"><rect x="54" y="534" width="368" height="316"/></clipPath>
+    <radialGradient id="cl-08-w-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.16"/>
+    </radialGradient>
+  </defs>
+  <rect width="740" height="1046" fill="#FAF9F6"/>
+  
+      <line x1="54" y1="116" x2="642" y2="116" stroke="rgba(18,18,17,0.14)" stroke-width="0.75"/>
+      <text x="54" y="152" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.14em">NOTE ON MATERIAL</text>
+      <!-- Sculptural Swiss pull quote strictly medium 500 -->
+      <g transform="translate(54, 242)">
+        <text x="0" y="0" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="-0.028em">Concrete has no colour</text>
+        <text x="0" y="50" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="-0.028em">of its own; it borrows</text>
+        <text x="0" y="100" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="-0.028em">every tone from the</text>
+        <text x="0" y="150" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="38" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="-0.028em">angle of the sun.</text>
+      </g>
+      <line x1="54" y1="454" x2="180" y2="454" stroke="#B84A39" stroke-width="1.5"/>
+      <g clip-path="url(#cl-08-w)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="54" y="534" width="368" height="316" fill="#C9CAC4"/>
+      <!-- Coffered brutalist waffle-slab ceiling grid -->
+      
+            <rect x="68" y="548" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="68,548 140,548 126,562 82,562" fill="#171817"/>
+            <polygon points="68,548 82,562 82,592 68,606" fill="#222321"/>
+            <rect x="82" y="562" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="156" y="548" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="156,548 228,548 214,562 170,562" fill="#171817"/>
+            <polygon points="156,548 170,562 170,592 156,606" fill="#222321"/>
+            <rect x="170" y="562" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="244" y="548" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="244,548 316,548 302,562 258,562" fill="#171817"/>
+            <polygon points="244,548 258,562 258,592 244,606" fill="#222321"/>
+            <rect x="258" y="562" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="332" y="548" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="332,548 404,548 390,562 346,562" fill="#171817"/>
+            <polygon points="332,548 346,562 346,592 332,606" fill="#222321"/>
+            <rect x="346" y="562" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="68" y="622" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="68,622 140,622 126,636 82,636" fill="#171817"/>
+            <polygon points="68,622 82,636 82,666 68,680" fill="#222321"/>
+            <rect x="82" y="636" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="156" y="622" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="156,622 228,622 214,636 170,636" fill="#171817"/>
+            <polygon points="156,622 170,636 170,666 156,680" fill="#222321"/>
+            <rect x="170" y="636" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="244" y="622" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="244,622 316,622 302,636 258,636" fill="#171817"/>
+            <polygon points="244,622 258,636 258,666 244,680" fill="#222321"/>
+            <rect x="258" y="636" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="332" y="622" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="332,622 404,622 390,636 346,636" fill="#171817"/>
+            <polygon points="332,622 346,636 346,666 332,680" fill="#222321"/>
+            <rect x="346" y="636" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="68" y="696" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="68,696 140,696 126,710 82,710" fill="#171817"/>
+            <polygon points="68,696 82,710 82,740 68,754" fill="#222321"/>
+            <rect x="82" y="710" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="156" y="696" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="156,696 228,696 214,710 170,710" fill="#171817"/>
+            <polygon points="156,696 170,710 170,740 156,754" fill="#222321"/>
+            <rect x="170" y="710" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="244" y="696" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="244,696 316,696 302,710 258,710" fill="#171817"/>
+            <polygon points="244,696 258,710 258,740 244,754" fill="#222321"/>
+            <rect x="258" y="710" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="332" y="696" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="332,696 404,696 390,710 346,710" fill="#171817"/>
+            <polygon points="332,696 346,710 346,740 332,754" fill="#222321"/>
+            <rect x="346" y="710" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="68" y="770" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="68,770 140,770 126,784 82,784" fill="#171817"/>
+            <polygon points="68,770 82,784 82,814 68,828" fill="#222321"/>
+            <rect x="82" y="784" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="156" y="770" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="156,770 228,770 214,784 170,784" fill="#171817"/>
+            <polygon points="156,770 170,784 170,814 156,828" fill="#222321"/>
+            <rect x="170" y="784" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="244" y="770" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="244,770 316,770 302,784 258,784" fill="#171817"/>
+            <polygon points="244,770 258,784 258,814 244,828" fill="#222321"/>
+            <rect x="258" y="784" width="44" height="30" fill="#6E706A"/>
+          
+            <rect x="332" y="770" width="72" height="58" fill="#3B3C39"/>
+            <polygon points="332,770 404,770 390,784 346,784" fill="#171817"/>
+            <polygon points="332,770 346,784 346,814 332,828" fill="#222321"/>
+            <rect x="346" y="784" width="44" height="30" fill="#6E706A"/>
+          
+      
+      </g>
+      <rect x="54" y="534" width="368" height="316" fill="url(#cl-08-w-vig)"/>
+    </g>
+    <rect x="54" y="534" width="368" height="316" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <g transform="translate(446, 548)">
+        <text x="0" y="0" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.12em">FIG. 06</text>
+        <text x="0" y="24" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="0em">Waffle-Slab</text>
+        <text x="0" y="44" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="13" font-weight="500" fill="#121211" text-anchor="start" letter-spacing="0em">Ceiling Grid</text>
+        <text x="0" y="78" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">Exposed raw cast</text>
+        <text x="0" y="96" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">in-situ concrete</text>
+        <text x="0" y="114" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">coffers under low</text>
+        <text x="0" y="132" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0em">side illumination.</text>
+        <text x="0" y="168" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10" font-weight="400" fill="#686864" text-anchor="start" letter-spacing="0.05em">15:40 · f/5.6</text>
+      </g>
+      
+      <line x1="54" y1="972" x2="672" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+      <text x="54" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.08em">08</text>
+      <text x="92" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0.04em" opacity="0.78">NOTE ON MATERIAL</text>
+    
+    
+</svg>

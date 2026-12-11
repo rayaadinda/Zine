@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Concrete &amp; Light — Page 02 (Spread Left)</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="cl0203-bg" x1="0" y1="0" x2="1480" y2="1046" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E1F1E"/>
+        <stop offset="50%" stop-color="#2E302D"/>
+        <stop offset="100%" stop-color="#141514"/>
+      </linearGradient>
+      <linearGradient id="cl0203-floor" x1="0" y1="684" x2="1480" y2="1046" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#6F706B"/>
+        <stop offset="48%" stop-color="#474845"/>
+        <stop offset="100%" stop-color="#222321"/>
+      </linearGradient>
+      <linearGradient id="cl0203-ceiling" x1="0" y1="0" x2="1480" y2="270" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#161716"/>
+        <stop offset="60%" stop-color="#353633"/>
+        <stop offset="100%" stop-color="#535550"/>
+      </linearGradient>
+      <linearGradient id="cl0203-shaft" x1="200" y1="120" x2="1120" y2="960" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FAF9F4" stop-opacity="0.92"/>
+        <stop offset="52%" stop-color="#E4E4DD" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#C8C9C2" stop-opacity="0.22"/>
+      </linearGradient>
+      <linearGradient id="cl0203-endlight" x1="1140" y1="200" x2="1480" y2="690" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#EEF0EC"/>
+        <stop offset="100%" stop-color="#C6C9C4"/>
+      </linearGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#181918"/>
+  
+        <g filter="url(#film-grain)">
+      <rect x="0" y="0" width="1480" height="1046" fill="url(#cl0203-bg)"/>
+      <!-- Luminous open plaza at far right end of colonnade -->
+      <rect x="1164" y="252" width="316" height="440" fill="url(#cl0203-endlight)"/>
+      <!-- Deep coffered brutalist ceiling slab -->
+      <polygon points="0,0 1480,0 1480,278 0,104" fill="url(#cl0203-ceiling)"/>
+      <!-- Recessed concrete floor plane -->
+      <polygon points="0,842 1480,664 1480,1046 0,1046" fill="url(#cl0203-floor)"/>
+      <!-- Floor concrete slab expansion joints receding across spine -->
+      <g stroke="#1C1D1B" stroke-width="1.2" opacity="0.48">
+        <line x1="0" y1="920" x2="1480" y2="710"/>
+        <line x1="0" y1="1010" x2="1480" y2="762"/>
+        <line x1="280" y1="1046" x2="1120" y2="690"/>
+        <line x1="640" y1="1046" x2="1280" y2="682"/>
+        <line x1="1020" y1="1046" x2="1420" y2="674"/>
+      </g>
+      <!-- Dramatic diagonal floor light bands cast between piers right across x=740! -->
+      <polygon points="190,828 326,804 712,1046 472,1046" fill="url(#cl0203-shaft)" opacity="0.86"/>
+      <polygon points="424,786 548,760 956,1046 772,1046" fill="url(#cl0203-shaft)" opacity="0.82"/>
+      <polygon points="628,748 726,728 1142,1046 998,1046" fill="url(#cl0203-shaft)" opacity="0.76"/>
+      <polygon points="792,718 878,704 1286,1046 1172,1046" fill="url(#cl0203-shaft)" opacity="0.68"/>
+      <polygon points="932,696 1004,686 1412,1046 1318,1046" fill="url(#cl0203-shaft)" opacity="0.58"/>
+      <!-- Rhythmic vertical concrete piers -->
+      
+        <rect x="68" y="86" width="122" height="776" fill="#2B2C2A"/>
+        <rect x="168" y="86" width="22" height="776" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="68" y1="86" x2="68" y2="862" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="326" y="138" width="98" height="666" fill="#323330"/>
+        <rect x="406" y="138" width="18" height="666" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="326" y1="138" x2="326" y2="804" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="548" y="178" width="80" height="582" fill="#3A3B38"/>
+        <rect x="614" y="178" width="14" height="582" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="548" y1="178" x2="548" y2="760" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="726" y="208" width="66" height="520" fill="#424440"/>
+        <rect x="780" y="208" width="12" height="520" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="726" y1="208" x2="726" y2="728" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="878" y="232" width="54" height="472" fill="#4D4E4A"/>
+        <rect x="922" y="232" width="10" height="472" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="878" y1="232" x2="878" y2="704" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="1004" y="250" width="44" height="436" fill="#5B5D58"/>
+        <rect x="1040" y="250" width="8" height="436" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="1004" y1="250" x2="1004" y2="686" stroke="#101110" stroke-width="1.5"/>
+      
+
+        <rect x="1110" y="264" width="34" height="408" fill="#6E706A"/>
+        <rect x="1138" y="264" width="6" height="408" fill="#D6D6CE" opacity="0.88"/>
+        <line x1="1110" y1="264" x2="1110" y2="672" stroke="#101110" stroke-width="1.5"/>
+      
+      <!-- Heavy upper concrete beam tying piers together across the spine -->
+      <polygon points="0,78 1480,256 1480,298 0,146" fill="#232422"/>
+      <polygon points="0,146 1480,298 1480,308 0,160" fill="#CFCFC8" opacity="0.68"/>
+      <!-- Solitary tiny human silhouette in mid-distance for monumental scale (x=966) -->
+      <g fill="#131413">
+        <circle cx="968" cy="602" r="7.5"/>
+        <path d="M960 612 L976 612 L979 656 L973 656 L971 690 L965 690 L963 656 L957 656 Z"/>
+        <!-- Long afternoon cast shadow of figure -->
+        <polygon points="962,690 976,690 1072,732 1054,736" fill="#131413" opacity="0.55"/>
+      </g>
+    </g>
+        <text x="52" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#FAF9F6" text-anchor="start" letter-spacing="0.08em" opacity="0.92">02</text>
+        <text x="88" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#FAF9F6" text-anchor="start" letter-spacing="0.04em" opacity="0.8">Fig. 01 — South Colonnade at 16:40, Berlin</text>
+        
+</svg>

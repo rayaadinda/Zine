@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Quiet Grounds — Page 07</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="p07-room" x1="96" y1="92" x2="686" y2="872" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E201E"/>
+        <stop offset="50%" stop-color="#282A27"/>
+        <stop offset="100%" stop-color="#191B19"/>
+      </linearGradient>
+      <linearGradient id="p07-view" x1="0" y1="246" x2="0" y2="630" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#CFD6D5"/>
+        <stop offset="58%" stop-color="#E7E6DF"/>
+        <stop offset="100%" stop-color="#CBD1CE"/>
+      </linearGradient>
+      <linearGradient id="p07-spill" x1="391" y1="666" x2="391" y2="872" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D7DBD7" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#D7DBD7" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="qg-p07"><rect x="96" y="92" width="590" height="780"/></clipPath>
+    <radialGradient id="qg-p07-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.26"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#F6F4EE"/>
+  
+      <g clip-path="url(#qg-p07)">
+      <g filter="url(#film-grain)">
+        
+      <!-- Deep dark concrete interior chamber surrounding aperture -->
+      <rect x="96" y="92" width="590" height="780" fill="url(#p07-room)"/>
+      <!-- Recessed stone threshold frame -->
+      <rect x="198" y="210" width="386" height="456" fill="#171817"/>
+      <!-- Beveled inner jambs catching misty light -->
+      <polygon points="198,210 236,246 236,630 198,666" fill="#4E514E"/>
+      <polygon points="584,210 546,246 546,630 584,666" fill="#323533"/>
+      <polygon points="198,210 584,210 546,246 236,246" fill="#2A2D2B"/>
+      <polygon points="198,666 584,666 546,630 236,630" fill="#7C7D76"/>
+      <!-- Luminous framed landscape seen through the stone aperture -->
+      <rect x="236" y="246" width="310" height="384" fill="url(#p07-view)"/>
+      <!-- Misty cedar hillside through window -->
+      <path d="M236 476 Q320 426 410 450 T546 432 L546 630 L236 630 Z" fill="#68736C" opacity="0.65"/>
+      <path d="M236 534 Q350 492 444 516 T546 500 L546 630 L236 630 Z" fill="#3E4942" opacity="0.88"/>
+      <rect x="236" y="458" width="310" height="42" fill="#E9E7DF" opacity="0.54" filter="url(#soft-blur)"/>
+      <!-- Soft spill of cool window light onto the dark interior floor -->
+      <polygon points="198,666 584,666 654,872 128,872" fill="url(#p07-spill)" opacity="0.55"/>
+      
+      </g>
+      <rect x="96" y="92" width="590" height="780" fill="url(#qg-p07-vig)"/>
+    </g>
+    <rect x="96" y="92" width="590" height="780" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="96" y="906" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0em">Plate V — Stone Aperture, West Gallery</text>
+      <text x="686" y="906" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0.04em">08:12 · 1/30s</text>
+      
+    <line x1="68" y1="972" x2="686" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+    <text x="648" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0.04em" opacity="0.78">QUIET GROUNDS</text>
+    <text x="686" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.08em">07</text>
+  
+    
+</svg>

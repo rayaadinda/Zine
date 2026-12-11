@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Quiet Grounds — Inside Front Cover</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="ifc-spine" x1="668" y1="0" x2="740" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#191917" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#191917" stop-opacity="0.035"/>
+      </linearGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#F6F4EE"/>
+  
+      <!-- Subtle tactile cotton tone wash -->
+      <rect x="0" y="0" width="740" height="1046" fill="#F6F4EE"/>
+      <rect x="668" y="0" width="72" height="1046" fill="url(#ifc-spine)"/>
+      <!-- Quiet publisher blind-mark in upper left -->
+      <g transform="translate(88, 120)" opacity="0.55">
+        <rect x="0" y="0" width="28" height="40" fill="none" stroke="#191917" stroke-width="0.9"/>
+        <line x1="0" y1="26" x2="28" y2="26" stroke="#191917" stroke-width="0.7"/>
+        <circle cx="14" cy="13" r="3.5" fill="none" stroke="#191917" stroke-width="0.8"/>
+      </g>
+      <!-- Lower-left colophon block -->
+      <g transform="translate(88, 672)">
+        <text x="0" y="0" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.14em">QUIET GROUNDS</text>
+        <text x="0" y="24" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0em">Issue 01 — Photographed between November 2025 and February 2026</text>
+        <line x1="0" y1="48" x2="240" y2="48" stroke="rgba(25,25,23,0.14)" stroke-width="0.75"/>
+        <text x="0" y="80" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.12em">FORMAT</text>
+        <text x="120" y="80" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">ISO 216 A5 (148 × 210 mm)</text>
+        <text x="0" y="106" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.12em">PAPER STOCK</text>
+        <text x="120" y="106" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">130gsm Uncoated Matte Cotton</text>
+        <text x="0" y="132" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.12em">EQUIPMENT</text>
+        <text x="120" y="132" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Mamiya 7II · 80mm f/4 · Portra 400</text>
+        <text x="0" y="158" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="9.5" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.12em">EDITION</text>
+        <text x="120" y="158" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">No. 014 / 250 — Hand-numbered</text>
+        <line x1="0" y1="190" x2="240" y2="190" stroke="rgba(25,25,23,0.12)" stroke-width="0.75"/>
+        <text x="0" y="222" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0em">© 2026 Field Press. All plates printed from uncropped 6×7 negatives.</text>
+        <text x="0" y="240" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0em">Set in Plus Jakarta Sans. Printed on archival acid-free cotton.</text>
+      </g>
+    
+</svg>

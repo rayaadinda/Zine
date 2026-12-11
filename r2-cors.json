@@ -1,0 +1,9 @@
+[
+  {
+    "AllowedOrigins": ["*"],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["Range", "If-None-Match", "Content-Type"],
+    "ExposeHeaders": ["ETag", "Content-Length", "CF-Cache-Status"],
+    "MaxAgeSeconds": 86400
+  }
+]

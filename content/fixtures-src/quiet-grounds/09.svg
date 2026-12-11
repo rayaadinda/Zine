@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Quiet Grounds — Page 09</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="p09-sky" x1="0" y1="204" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#C8D0CC"/>
+        <stop offset="100%" stop-color="#E7E6DF"/>
+      </linearGradient>
+      <linearGradient id="p09-pool" x1="0" y1="440" x2="0" y2="666" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#AEB7B2"/>
+        <stop offset="100%" stop-color="#69746E"/>
+      </linearGradient>
+      <clipPath id="qg-p09"><rect x="88" y="204" width="598" height="462"/></clipPath>
+    <radialGradient id="qg-p09-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.16"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#F6F4EE"/>
+  
+      <g clip-path="url(#qg-p09)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="88" y="204" width="598" height="236" fill="url(#p09-sky)"/>
+      <!-- Soft layered sage hills -->
+      <path d="M88 388 Q240 318 420 356 T686 332 L686 440 L88 440 Z" fill="#8C9790" opacity="0.62"/>
+      <path d="M88 416 Q280 374 470 398 T686 384 L686 440 L88 440 Z" fill="#5D6962" opacity="0.72"/>
+      <!-- Reflecting rain pool -->
+      <rect x="88" y="440" width="598" height="226" fill="url(#p09-pool)"/>
+      <!-- Concentric gentle rain ripples -->
+      <g fill="none" stroke="#EFECE4" stroke-width="0.9">
+        <ellipse cx="294" cy="542" rx="48" ry="10" opacity="0.45"/>
+        <ellipse cx="294" cy="542" rx="82" ry="17" opacity="0.26"/>
+        <ellipse cx="294" cy="542" rx="116" ry="24" opacity="0.14"/>
+        <ellipse cx="512" cy="586" rx="36" ry="8" opacity="0.4"/>
+        <ellipse cx="512" cy="586" rx="68" ry="14" opacity="0.2"/>
+      </g>
+      <!-- Pale monolithic stone bench along water's edge -->
+      <rect x="444" y="432" width="164" height="16" fill="#DDD9CE"/>
+      <rect x="458" y="448" width="16" height="22" fill="#A9A59B"/>
+      <rect x="576" y="448" width="16" height="22" fill="#A9A59B"/>
+      
+      </g>
+      <rect x="88" y="204" width="598" height="462" fill="url(#qg-p09-vig)"/>
+    </g>
+    <rect x="88" y="204" width="598" height="462" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="88" y="706" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0em">Plate VI — Still Basin After Rain</text>
+      <text x="88" y="728" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0em">Rain-softened cedar hills and granite reflection court, 17:12.</text>
+      
+    <line x1="68" y1="972" x2="686" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+    <text x="648" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0.04em" opacity="0.78">QUIET GROUNDS</text>
+    <text x="686" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.08em">09</text>
+  
+    
+</svg>

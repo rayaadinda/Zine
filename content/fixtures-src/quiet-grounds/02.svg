@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Quiet Grounds — Page 02</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="p02-wall" x1="54" y1="96" x2="448" y2="546" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#BBB7AD"/>
+        <stop offset="55%" stop-color="#DDD8CE"/>
+        <stop offset="100%" stop-color="#E8E1D4"/>
+      </linearGradient>
+      <linearGradient id="p02-gravel" x1="54" y1="546" x2="54" y2="814" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D5CFC4"/>
+        <stop offset="100%" stop-color="#B9B2A4"/>
+      </linearGradient>
+      <linearGradient id="p02-cedar" x1="448" y1="226" x2="642" y2="546" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#6B5644"/>
+        <stop offset="100%" stop-color="#4A3B2E"/>
+      </linearGradient>
+      <linearGradient id="p02-sun" x1="580" y1="96" x2="210" y2="814" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFF2D6" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="#F2D7A8" stop-opacity="0.1"/>
+      </linearGradient>
+      <clipPath id="qg-p02"><rect x="54" y="96" width="588" height="718"/></clipPath>
+    <radialGradient id="qg-p02-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.16"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#F6F4EE"/>
+  
+      <g clip-path="url(#qg-p02)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="54" y="96" width="588" height="718" fill="#D5D0C6"/>
+      <!-- Warm morning wall gradient -->
+      <rect x="54" y="96" width="588" height="450" fill="url(#p02-wall)"/>
+      <!-- Raked gravel courtyard floor -->
+      <rect x="54" y="546" width="588" height="268" fill="url(#p02-gravel)"/>
+      <!-- Raked gravel lines -->
+      <g stroke="#B8B1A4" stroke-width="1" opacity="0.55">
+        <line x1="54" y1="572" x2="642" y2="572"/>
+        <line x1="54" y1="596" x2="642" y2="596"/>
+        <line x1="54" y1="622" x2="642" y2="622"/>
+        <line x1="54" y1="652" x2="642" y2="652"/>
+        <line x1="54" y1="686" x2="642" y2="686"/>
+        <line x1="54" y1="724" x2="642" y2="724"/>
+        <line x1="54" y1="766" x2="642" y2="766"/>
+      </g>
+      <!-- Deep cantilevered concrete roof overhang (top left) -->
+      <polygon points="54,96 508,96 472,226 54,248" fill="#2A2B29"/>
+      <polygon points="54,248 472,226 472,240 54,262" fill="#464540"/>
+      <!-- Cedar wall right wing -->
+      <rect x="448" y="226" width="194" height="320" fill="url(#p02-cedar)"/>
+      <!-- Subtle cedar board vertical joints -->
+      <g stroke="#3F3226" stroke-width="0.8" opacity="0.35">
+        <line x1="476" y1="226" x2="476" y2="546"/>
+        <line x1="504" y1="226" x2="504" y2="546"/>
+        <line x1="532" y1="226" x2="532" y2="546"/>
+        <line x1="560" y1="226" x2="560" y2="546"/>
+        <line x1="588" y1="226" x2="588" y2="546"/>
+        <line x1="616" y1="226" x2="616" y2="546"/>
+      </g>
+      <!-- Crisp diagonal golden sunbeam slashing across wall & gravel -->
+      <polygon points="508,96 642,96 642,390 296,814 108,814" fill="url(#p02-sun)" opacity="0.62"/>
+      <!-- Diagonal slatted pergola shadows across courtyard -->
+      <g fill="#2F302D" opacity="0.36">
+        <polygon points="54,546 392,546 218,814 54,814"/>
+        <polygon points="418,546 446,546 286,814 252,814"/>
+        <polygon points="474,546 502,546 356,814 320,814"/>
+        <polygon points="530,546 558,546 426,814 390,814"/>
+      </g>
+      <!-- Solitary mossy garden boulder -->
+      <ellipse cx="366" cy="642" rx="46" ry="20" fill="#2A2C29" opacity="0.28" filter="url(#soft-blur)"/>
+      <path d="M318 634 Q332 598 370 602 Q406 606 410 634 Q390 644 358 643 Q330 643 318 634 Z" fill="#5B5D56"/>
+      <path d="M332 612 Q358 602 388 614 Q368 622 336 620 Z" fill="#7D8074" opacity="0.65"/>
+      
+      </g>
+      <rect x="54" y="96" width="588" height="718" fill="url(#qg-p02-vig)"/>
+    </g>
+    <rect x="54" y="96" width="588" height="718" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="54" y="852" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0em">Plate II — Courtyard Light, East Wing</text>
+      <text x="54" y="874" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0.02em">Kyoto, 07:38 · 80mm at f/8 · 1/60s</text>
+      
+      <line x1="54" y1="972" x2="672" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+      <text x="54" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.08em">02</text>
+      <text x="92" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0.04em" opacity="0.78">COURTYARD STUDY</text>
+    
+    
+</svg>

@@ -1,0 +1,524 @@
+/* ==========================================================================
+   Fold Engine & Reader Stage Styles
+   ISO 216 (1 : sqrt(2)) Container-Query Fit + 3D Compositing Rules
+   ========================================================================== */
+
+.zine-reader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+/* Container-query stage: leaves clean breathing room for floating top/bottom HUD pills */
+.zine-stage-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(56px, 7.5vh, 84px) clamp(20px, 4vw, 64px);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.zine-stage-cq {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+  touch-action: none;
+}
+
+/* Untransformed container-query stage above; FLIP transform wrapper preserves 3D */
+.zine-stage-flip-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+/* ISO 216 Open Spread (desktop): sqrt(2) : 1 = 1.41421356 */
+.zine-book-assembly {
+  --spread-h: min(100cqh, calc(100cqw / 1.41421356));
+  --spread-w: calc(var(--spread-h) * 1.41421356);
+  position: relative;
+  width: var(--spread-w);
+  height: var(--spread-h);
+  transform-style: preserve-3d;
+  cursor: grab;
+}
+
+.zine-book-assembly[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* ISO 216 Single Page (mobile portrait): 1 : sqrt(2) = 0.70710678 */
+.zine-book-single {
+  --page-h: min(100cqh, calc(100cqw / 0.70710678));
+  --page-w: calc(var(--page-h) * 0.70710678);
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+  cursor: grab;
+}
+
+.zine-book-single[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* 3D Leaf Container — NEVER apply mix-blend-mode, overflow:hidden, or isolation here! */
+.zine-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.zine-leaf-single {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Flat 2D Leaf Faces — isolation: isolate lives STRICTLY here so mix-blend-mode stays inside 2D */
+.zine-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.zine-face-recto {
+  transform: rotateY(0deg) translateZ(0.12px);
+  border-radius: 0 3px 3px 0;
+}
+
+.zine-face-verso {
+  transform: rotateY(180deg) translateZ(0.12px);
+  border-radius: 3px 0 0 3px;
+}
+
+.zine-face-cover {
+  border-radius: 1.5px 4px 4px 1.5px;
+}
+
+.zine-face-back-cover {
+  border-radius: 4px 1.5px 1.5px 4px;
+}
+
+.zine-face-single {
+  transform: rotateY(0deg) translateZ(0.12px);
+  border-radius: 1.5px 4px 4px 1.5px;
+}
+
+.zine-face-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Baked PaperTexture grain overlay — safely inside flat 2D face */
+.zine-face-grain {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.zine-face-grain[data-grain-mode="tile"] {
+  background-size: 128px 128px;
+  background-repeat: repeat;
+}
+
+/* Permanent inner spine crease (subtle, softened on fullBleed plates) */
+.zine-spine-crease-recto {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.16) 0%,
+    rgba(12, 12, 11, 0.06) 36%,
+    rgba(255, 255, 255, 0.08) 58%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+.zine-spine-crease-recto[data-full-bleed="true"] {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.12) 0%,
+    rgba(12, 12, 11, 0.04) 40%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+.zine-spine-crease-verso {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 6%;
+  pointer-events: none;
+  background: linear-gradient(
+    270deg,
+    rgba(12, 12, 11, 0.16) 0%,
+    rgba(12, 12, 11, 0.06) 36%,
+    rgba(255, 255, 255, 0.08) 58%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+.zine-spine-crease-verso[data-full-bleed="true"] {
+  background: linear-gradient(
+    270deg,
+    rgba(12, 12, 11, 0.12) 0%,
+    rgba(12, 12, 11, 0.04) 40%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+/* Cover outer spine groove highlight */
+.zine-cover-hinge-groove {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4.5%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.18) 0%,
+    rgba(255, 255, 255, 0.22) 28%,
+    rgba(12, 12, 11, 0.1) 50%,
+    rgba(255, 255, 255, 0.12) 68%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+/* Dynamic angle-coupled oblique shading on turning sheet */
+.zine-leaf-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zine-leaf-shade-recto {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.08) 0%,
+    rgba(12, 12, 11, 0.24) 65%,
+    rgba(12, 12, 11, 0.34) 100%
+  );
+}
+
+.zine-leaf-shade-verso {
+  background: linear-gradient(
+    270deg,
+    rgba(12, 12, 11, 0.08) 0%,
+    rgba(12, 12, 11, 0.24) 65%,
+    rgba(12, 12, 11, 0.34) 100%
+  );
+}
+
+/* Dynamic cast shadow onto revealed underneath page */
+.zine-cast-shadow-recto {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.44) 0%,
+    rgba(12, 12, 11, 0.22) 32%,
+    rgba(12, 12, 11, 0.06) 68%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+.zine-cast-shadow-verso {
+  position: absolute;
+  inset: 0;
+  transform-origin: right center;
+  pointer-events: none;
+  background: linear-gradient(
+    270deg,
+    rgba(12, 12, 11, 0.44) 0%,
+    rgba(12, 12, 11, 0.22) 32%,
+    rgba(12, 12, 11, 0.06) 68%,
+    rgba(12, 12, 11, 0) 100%
+  );
+}
+
+/* ==========================================================================
+   8-Strip Flexible Curved 3D Paper Sheet (Chained Nested preserve-3d Strips)
+   ========================================================================== */
+
+.zine-leaf-curved {
+  transform-style: preserve-3d;
+}
+
+.zine-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.zine-strip-root {
+  left: 0;
+  width: 12.5%;
+}
+
+.zine-strip-child {
+  left: 100%;
+  width: 100%;
+}
+
+/* Flat 2D strip faces (+0.9px overlap seals vertical anti-aliasing seams at any DPR) */
+.zine-strip-face {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: -0.9px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.zine-strip-face-recto {
+  transform: rotateY(0deg) translateZ(0.12px);
+}
+
+.zine-strip-face-verso {
+  transform: rotateY(180deg) translateZ(0.12px);
+}
+
+.zine-strip-face-outer {
+  right: 0;
+}
+
+/* Exact 1/8 leaf width reference box so 800% canvas never drifts by 8 * 0.9px */
+.zine-strip-ref {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% - 0.9px);
+}
+
+.zine-strip-ref-recto {
+  left: 0;
+}
+
+/* On rotated verso face, right: 0 anchors to the spine while 0.9px bleed extends to outer edge */
+.zine-strip-ref-verso {
+  right: 0;
+}
+
+.zine-strip-ref-outer {
+  width: 100%;
+}
+
+.zine-strip-canvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 800%;
+  height: 100%;
+}
+
+/* Traveling cylindrical specular highlight + concave oblique shading per strip */
+.zine-strip-lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.zine-strip-shade-recto {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 12, 11, 0.24) 0%,
+    rgba(12, 12, 11, 0.34) 100%
+  );
+}
+
+.zine-strip-shade-verso {
+  background: linear-gradient(
+    270deg,
+    rgba(12, 12, 11, 0.24) 0%,
+    rgba(12, 12, 11, 0.34) 100%
+  );
+}
+
+.zine-strip-highlight-recto,
+.zine-strip-highlight-verso {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+}
+
+/* Soft grounded floating elevation shadow over the 20% translucent library backdrop */
+.zine-book-table-shadow {
+  position: absolute;
+  inset: 1.5% 0.5% -2% 0.5%;
+  border-radius: 6px;
+  pointer-events: none;
+  transform: translateZ(-2px);
+  box-shadow:
+    0 28px 68px -14px rgba(20, 20, 19, 0.38),
+    0 12px 28px -8px rgba(20, 20, 19, 0.24),
+    0 2px 8px rgba(20, 20, 19, 0.14);
+  transition: opacity 220ms var(--ease-out-quart, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* Stepped matte-paper thickness stack slices along outer book margins */
+.zine-stack-slice {
+  position: absolute;
+  top: 0.4%;
+  bottom: 0.4%;
+  width: 50%;
+  pointer-events: none;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 0.5px rgba(20, 20, 19, 0.14);
+}
+
+.zine-stack-slice-right {
+  left: 50%;
+  border-radius: 0 3px 3px 0;
+}
+
+.zine-stack-slice-left {
+  left: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Subtle paper hairline border around open spread */
+.zine-face-edge-hairline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(20, 20, 19, 0.08);
+}
+
+/* ==========================================================================
+   Reader HUD Flat Matte Controls (Clean Contrast Over 20% Scrim + Light Shelf)
+   ========================================================================== */
+
+.reader-hud-pill {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #111111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 120ms var(--ease-out-quart, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    opacity 140ms ease;
+}
+
+.reader-hud-group {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #111111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.reader-hud-segment {
+  color: #111111;
+  transition:
+    transform 120ms var(--ease-out-quart, cubic-bezier(0.23, 1, 0.32, 1)),
+    background-color 140ms ease,
+    opacity 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reader-hud-pill:hover:not(:disabled),
+  .reader-hud-segment:hover:not(:disabled) {
+    background: #f4f4f5;
+  }
+
+  .reader-hud-pill:hover:not(:disabled) {
+    border-color: rgba(0, 0, 0, 0.16);
+  }
+}
+
+.reader-hud-pill:active:not(:disabled),
+.reader-hud-segment:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.reader-hud-pill:focus-visible,
+.reader-hud-segment:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+.reader-hud-pill:disabled,
+.reader-hud-segment:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (prefers-contrast: more) {
+  .reader-hud-pill,
+  .reader-hud-group {
+    background: #ffffff;
+    border-color: #111111;
+    color: #111111;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-hud-pill:active:not(:disabled),
+  .reader-hud-segment:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Mobile Cross-Gutter "View Spread" Modal */
+.zine-spread-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, 0.88);
+}

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Quiet Grounds — Page 10</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    
+      <linearGradient id="p10-sky" x1="0" y1="96" x2="0" y2="210" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2D353A"/>
+        <stop offset="68%" stop-color="#6A7376"/>
+        <stop offset="100%" stop-color="#C9B29B"/>
+      </linearGradient>
+      <linearGradient id="p10-sea" x1="0" y1="210" x2="0" y2="296" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#7B7975"/>
+        <stop offset="100%" stop-color="#23292C"/>
+      </linearGradient>
+      <clipPath id="qg-p10-v"><rect x="54" y="96" width="588" height="200"/></clipPath>
+    <radialGradient id="qg-p10-v-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.2"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="740" height="1046" fill="#F6F4EE"/>
+  
+      <g clip-path="url(#qg-p10-v)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="54" y="96" width="588" height="114" fill="url(#p10-sky)"/>
+      <rect x="54" y="210" width="588" height="86" fill="url(#p10-sea)"/>
+      <line x1="54" y1="210" x2="642" y2="210" stroke="#F0D8B8" stroke-width="1" opacity="0.55"/>
+      <line x1="109.0" y1="218.0" x2="145.0" y2="218.0" stroke="#F2DFC4" stroke-width="0.70" opacity="0.170" stroke-linecap="round"/>
+<line x1="306.0" y1="220.1" x2="401.9" y2="220.1" stroke="#F2DFC4" stroke-width="0.78" opacity="0.182" stroke-linecap="round"/>
+<line x1="98.8" y1="223.4" x2="254.7" y2="223.4" stroke="#F2DFC4" stroke-width="0.87" opacity="0.194" stroke-linecap="round"/>
+<line x1="215.8" y1="227.4" x2="291.5" y2="227.4" stroke="#F2DFC4" stroke-width="0.95" opacity="0.206" stroke-linecap="round"/>
+<line x1="472.7" y1="231.9" x2="608.4" y2="231.9" stroke="#F2DFC4" stroke-width="1.04" opacity="0.218" stroke-linecap="round"/>
+<line x1="365.2" y1="236.7" x2="560.8" y2="236.7" stroke="#F2DFC4" stroke-width="1.12" opacity="0.230" stroke-linecap="round"/>
+<line x1="402.1" y1="241.9" x2="517.6" y2="241.9" stroke="#F2DFC4" stroke-width="1.21" opacity="0.238" stroke-linecap="round"/>
+<line x1="334.4" y1="247.5" x2="509.8" y2="247.5" stroke="#F2DFC4" stroke-width="1.29" opacity="0.226" stroke-linecap="round"/>
+<line x1="291.2" y1="253.3" x2="386.5" y2="253.3" stroke="#F2DFC4" stroke-width="1.38" opacity="0.214" stroke-linecap="round"/>
+<line x1="263.2" y1="259.4" x2="418.5" y2="259.4" stroke="#F2DFC4" stroke-width="1.46" opacity="0.202" stroke-linecap="round"/>
+<line x1="355.2" y1="265.7" x2="570.4" y2="265.7" stroke="#F2DFC4" stroke-width="1.55" opacity="0.190" stroke-linecap="round"/>
+<line x1="151.8" y1="272.3" x2="286.9" y2="272.3" stroke="#F2DFC4" stroke-width="1.63" opacity="0.178" stroke-linecap="round"/>
+<line x1="283.5" y1="279.0" x2="478.5" y2="279.0" stroke="#F2DFC4" stroke-width="1.72" opacity="0.166" stroke-linecap="round"/>
+<line x1="230.0" y1="286.0" x2="485.0" y2="286.0" stroke="#F2DFC4" stroke-width="1.80" opacity="0.154" stroke-linecap="round"/>
+
+      
+      </g>
+      <rect x="54" y="96" width="588" height="200" fill="url(#qg-p10-v-vig)"/>
+    </g>
+    <rect x="54" y="96" width="588" height="200" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="54" y="354" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.14em">INDEX OF PLATES</text>
+      
+          <line x1="54" y1="392" x2="642" y2="392" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="418" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate I</text>
+          <text x="152" y="418" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Morning Pier, 06:14</text>
+          <text x="524" y="418" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Naoshima</text>
+          <text x="642" y="418" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 01</text>
+        
+
+          <line x1="54" y1="446" x2="642" y2="446" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="472" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate II</text>
+          <text x="152" y="472" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Courtyard Light, East Wing</text>
+          <text x="524" y="472" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Kyoto</text>
+          <text x="642" y="472" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 02</text>
+        
+
+          <line x1="54" y1="500" x2="642" y2="500" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="526" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate III.A</text>
+          <text x="152" y="526" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Eaves Over North Basin</text>
+          <text x="524" y="526" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Kyoto</text>
+          <text x="642" y="526" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 03</text>
+        
+
+          <line x1="54" y1="554" x2="642" y2="554" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="580" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate III.B</text>
+          <text x="152" y="580" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Charred Cedar &amp; Limestone</text>
+          <text x="524" y="580" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Kyoto</text>
+          <text x="642" y="580" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 03</text>
+        
+
+          <line x1="54" y1="608" x2="642" y2="608" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="634" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate IV</text>
+          <text x="152" y="634" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Tidal Pavilion at Dusk (Double Spread)</text>
+          <text x="524" y="634" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Naoshima</text>
+          <text x="642" y="634" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">pp. 04–05</text>
+        
+
+          <line x1="54" y1="662" x2="642" y2="662" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="688" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate V</text>
+          <text x="152" y="688" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Stone Aperture, West Gallery</text>
+          <text x="524" y="688" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Naoshima</text>
+          <text x="642" y="688" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 07</text>
+        
+
+          <line x1="54" y1="716" x2="642" y2="716" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="742" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Seq. A–D</text>
+          <text x="152" y="742" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Afternoon Fog Over Boathouse</text>
+          <text x="524" y="742" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Lofoten</text>
+          <text x="642" y="742" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 08</text>
+        
+
+          <line x1="54" y1="770" x2="642" y2="770" stroke="rgba(25,25,23,0.1)" stroke-width="0.65"/>
+          <text x="54" y="796" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="500" fill="#191917" text-anchor="start" letter-spacing="0.04em">Plate VI</text>
+          <text x="152" y="796" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="12" font-weight="400" fill="#191917" text-anchor="start" letter-spacing="0em">Still Basin After Rain</text>
+          <text x="524" y="796" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11.5" font-weight="400" fill="#6D6B65" text-anchor="end" letter-spacing="0em">Kyoto</text>
+          <text x="642" y="796" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="end" letter-spacing="0.05em">p. 09</text>
+        
+      <line x1="54" y1="846" x2="642" y2="846" stroke="rgba(25,25,23,0.12)" stroke-width="0.75"/>
+      <text x="54" y="884" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0em">All photographs recorded on 120 medium-format color negative film.</text>
+      
+      <line x1="54" y1="972" x2="672" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+      <text x="54" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.08em">10</text>
+      <text x="92" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0.04em" opacity="0.78">INDEX</text>
+    
+    
+</svg>

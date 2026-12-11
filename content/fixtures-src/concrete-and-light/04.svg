@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 1046" width="740" height="1046" preserveAspectRatio="xMidYMid slice">
+  <title>Concrete &amp; Light — Page 04</title>
+  <defs>
+    <filter id="film-grain" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise">
+        <feFuncA type="linear" slope="0.065"/>
+      </feComponentTransfer>
+      <feBlend mode="multiply" in="SourceGraphic" in2="softNoise"/>
+    </filter>
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="mist-blur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="glow-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="cl-04-a"><rect x="54" y="122" width="588" height="292"/></clipPath>
+    <radialGradient id="cl-04-a-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.16"/>
+    </radialGradient><clipPath id="cl-04-b"><rect x="54" y="462" width="344" height="368"/></clipPath>
+    <radialGradient id="cl-04-b-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.22"/>
+    </radialGradient><clipPath id="cl-04-c"><rect x="422" y="462" width="220" height="368"/></clipPath>
+    <radialGradient id="cl-04-c-vig" cx="50%" cy="48%" r="72%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0.18"/>
+    </radialGradient>
+  </defs>
+  <rect width="740" height="1046" fill="#FAF9F6"/>
+  
+      <text x="54" y="96" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.14em">CONTACT SHEET 04  ·  HP5 PLUS 400</text>
+      <g clip-path="url(#cl-04-a)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="54" y="122" width="588" height="292" fill="#D2D2CC"/>
+      <!-- Ribbed brutalist concrete facade shadows -->
+      <rect x="64" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="82" y="122" width="8" height="292" fill="#9A9B96"/><rect x="106" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="124" y="122" width="8" height="292" fill="#9A9B96"/><rect x="148" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="166" y="122" width="8" height="292" fill="#9A9B96"/><rect x="190" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="208" y="122" width="8" height="292" fill="#9A9B96"/><rect x="232" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="250" y="122" width="8" height="292" fill="#9A9B96"/><rect x="274" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="292" y="122" width="8" height="292" fill="#9A9B96"/><rect x="316" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="334" y="122" width="8" height="292" fill="#9A9B96"/><rect x="358" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="376" y="122" width="8" height="292" fill="#9A9B96"/><rect x="400" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="418" y="122" width="8" height="292" fill="#9A9B96"/><rect x="442" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="460" y="122" width="8" height="292" fill="#9A9B96"/><rect x="484" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="502" y="122" width="8" height="292" fill="#9A9B96"/><rect x="526" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="544" y="122" width="8" height="292" fill="#9A9B96"/><rect x="568" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="586" y="122" width="8" height="292" fill="#9A9B96"/><rect x="610" y="122" width="18" height="292" fill="#2A2B29"/>
+                <rect x="628" y="122" width="8" height="292" fill="#9A9B96"/>
+      <!-- Sharp diagonal shadow cutting across ribs -->
+      <polygon points="54,284 642,138 642,414 54,414" fill="#131413" opacity="0.52"/>
+      
+      </g>
+      <rect x="54" y="122" width="588" height="292" fill="url(#cl-04-a-vig)"/>
+    </g>
+    <rect x="54" y="122" width="588" height="292" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="54" y="434" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.06em">11A  ·  Ribbed Elevation, West Facade</text>
+      <g clip-path="url(#cl-04-b)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="54" y="462" width="344" height="368" fill="#1E1F1E"/>
+      <!-- Circular concrete oculus skylight -->
+      <circle cx="226" cy="596" r="96" fill="#464744"/>
+      <circle cx="226" cy="596" r="76" fill="#ECECE7"/>
+      <ellipse cx="238" cy="608" rx="68" ry="64" fill="#1E1F1E" opacity="0.22"/>
+      <!-- Elliptical light pool on dark concrete below -->
+      <ellipse cx="268" cy="768" rx="84" ry="26" fill="#D9DAD4" opacity="0.72" filter="url(#soft-blur)"/>
+      
+      </g>
+      <rect x="54" y="462" width="344" height="368" fill="url(#cl-04-b-vig)"/>
+    </g>
+    <rect x="54" y="462" width="344" height="368" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="54" y="852" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.06em">12A  ·  Oculus Aperture, 12:04</text>
+      <g clip-path="url(#cl-04-c)">
+      <g filter="url(#film-grain)">
+        
+      <rect x="422" y="462" width="220" height="368" fill="#B9BAB4"/>
+      <!-- Geometric fire-escape / concrete louver shadows -->
+      <polygon points="422,462 642,462 642,520 422,584" fill="#20211F"/>
+      <polygon points="422,606 642,542 642,600 422,664" fill="#20211F"/>
+      <polygon points="422,686 642,622 642,680 422,744" fill="#20211F"/>
+      <polygon points="422,766 642,702 642,830 422,830" fill="#20211F"/>
+      <line x1="532" y1="462" x2="532" y2="830" stroke="#ECECE7" stroke-width="2" opacity="0.7"/>
+      
+      </g>
+      <rect x="422" y="462" width="220" height="368" fill="url(#cl-04-c-vig)"/>
+    </g>
+    <rect x="422" y="462" width="220" height="368" fill="none" stroke="rgba(25,25,23,0.08)" stroke-width="0.75"/>
+      <text x="422" y="852" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10" font-weight="500" fill="#686864" text-anchor="start" letter-spacing="0.06em">13A  ·  Louver Shadow Study</text>
+      
+      <line x1="54" y1="972" x2="672" y2="972" stroke="rgba(25,25,23,0.12)" stroke-width="0.6"/>
+      <text x="54" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="11" font-weight="500" fill="#6D6B65" text-anchor="start" letter-spacing="0.08em">04</text>
+      <text x="92" y="994" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif" font-size="10.5" font-weight="400" fill="#6D6B65" text-anchor="start" letter-spacing="0.04em" opacity="0.78">CONTACT SHEET</text>
+    
+    
+</svg>
