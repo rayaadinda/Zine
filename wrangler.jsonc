@@ -22,8 +22,6 @@
     }
   },
   "vars": {
-    // Set to your Cloudflare R2 Custom Domain (e.g. "https://cdn.yourdomain.com")
-    // Leave empty to serve default static SPA metadata without external lookups.
-    "ZINE_CDN_URL": ""
+    "ZINE_CDN_URL": "https://cdn.archivedby.me"
   }
 }

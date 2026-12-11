@@ -66,6 +66,8 @@ export interface ZineBookProps {
   mode: ReaderViewMode;
   /** Initial view index (desktop: spread index; mobile: single page index). */
   initialViewIndex: number;
+  /** Disables page-fold pointer capture while the reader is zoomed in for panning. */
+  interactionsDisabled?: boolean;
   /** Notifies parent whenever view index or derived metadata updates. */
   onStateChange?: (snapshot: ZineBookStateSnapshot) => void;
 }
@@ -296,6 +298,7 @@ function ReducedMotionFace({
    ========================================================================== */
 
 interface DesktopBookAssemblyProps {
+  format: ZineManifest["format"];
   leaves: readonly BookLeaf[];
   activeSpread: number;
   inFlightSheets: number[];
@@ -308,6 +311,7 @@ interface DesktopBookAssemblyProps {
 }
 
 function DesktopBookAssembly({
+  format,
   leaves,
   activeSpread,
   inFlightSheets,
@@ -363,6 +367,7 @@ function DesktopBookAssembly({
     <motion.div
       ref={bookRef}
       className="zine-book-assembly"
+      data-format={format}
       style={{ x: bookX }}
       {...handlers}
     >
@@ -424,7 +429,7 @@ function DesktopBookAssembly({
    ========================================================================== */
 
 export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineBook(
-  { manifest, mode, initialViewIndex, onStateChange },
+  { manifest, mode, initialViewIndex, interactionsDisabled = false, onStateChange },
   ref,
 ) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -449,6 +454,7 @@ export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineB
     playSound: play,
     unlockSound: unlock,
     bookRef,
+    disabled: interactionsDisabled,
   });
 
   const grainUrls = useMemo<PaperGrainUrls>(
@@ -566,6 +572,7 @@ export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineB
         <div
           ref={bookRef}
           className="zine-book-assembly"
+          data-format={manifest.format}
           {...gesture.handlers}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -635,7 +642,12 @@ export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineB
 
     const page = singlePages[clampViewIndex(gesture.activeIndex, singlePages.length - 1)];
     return (
-      <div ref={bookRef} className="zine-book-single" {...gesture.handlers}>
+      <div
+      ref={bookRef}
+      className="zine-book-single"
+      data-format={manifest.format}
+      {...gesture.handlers}
+    >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={`rm-single-${gesture.activeIndex}`}
@@ -663,6 +675,7 @@ export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineB
   if (mode === "spread") {
     return (
       <DesktopBookAssembly
+        format={manifest.format}
         leaves={leaves}
         activeSpread={gesture.activeIndex}
         inFlightSheets={gesture.inFlightSheets}
@@ -683,7 +696,12 @@ export const ZineBook = forwardRef<ZineBookHandle, ZineBookProps>(function ZineB
 
   /* ---------------- Full 3D Single-Page Mode (Mobile Portrait) ---------------- */
   return (
-    <div ref={bookRef} className="zine-book-single" {...gesture.handlers}>
+    <div
+      ref={bookRef}
+      className="zine-book-single"
+      data-format={manifest.format}
+      {...gesture.handlers}
+    >
       <div aria-hidden="true" className="zine-book-table-shadow" />
       {visibleSingleIndices.map((idx) =>
         inFlightSingleSet.has(idx) ? (

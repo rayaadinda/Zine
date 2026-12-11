@@ -50,9 +50,34 @@
   transform-style: preserve-3d;
 }
 
-/* ISO 216 Open Spread (desktop): sqrt(2) : 1 = 1.41421356 */
+/* Zoom & pan wrapper inside FLIP shell; keeps 3D page leaves unflattened at 100% */
+.zine-zoom-layer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.zine-zoom-layer[data-zoomed="true"] {
+  cursor: grab;
+}
+
+.zine-zoom-layer[data-zoomed="true"] .zine-book-assembly,
+.zine-zoom-layer[data-zoomed="true"] .zine-book-single {
+  cursor: grab;
+}
+
+.zine-zoom-layer[data-panning="true"],
+.zine-zoom-layer[data-panning="true"] .zine-book-assembly,
+.zine-zoom-layer[data-panning="true"] .zine-book-single {
+  cursor: grabbing;
+}
+
+/* ISO 216 Open Spread (desktop): sqrt(2) : 1 = 1.41421356, scaled by physical format (A4 vs A5) */
 .zine-book-assembly {
-  --spread-h: min(100cqh, calc(100cqw / 1.41421356));
+  --paper-scale: 1;
+  --spread-h: calc(min(100cqh, calc(100cqw / 1.41421356)) * var(--paper-scale));
   --spread-w: calc(var(--spread-h) * 1.41421356);
   position: relative;
   width: var(--spread-w);
@@ -61,19 +86,28 @@
   cursor: grab;
 }
 
+.zine-book-assembly[data-format="A5"] {
+  --paper-scale: 0.76;
+}
+
 .zine-book-assembly[data-dragging="true"] {
   cursor: grabbing;
 }
 
-/* ISO 216 Single Page (mobile portrait): 1 : sqrt(2) = 0.70710678 */
+/* ISO 216 Single Page (mobile portrait): 1 : sqrt(2) = 0.70710678, scaled by physical format */
 .zine-book-single {
-  --page-h: min(100cqh, calc(100cqw / 0.70710678));
+  --paper-scale-mobile: 1;
+  --page-h: calc(min(100cqh, calc(100cqw / 0.70710678)) * var(--paper-scale-mobile));
   --page-w: calc(var(--page-h) * 0.70710678);
   position: relative;
   width: var(--page-w);
   height: var(--page-h);
   transform-style: preserve-3d;
   cursor: grab;
+}
+
+.zine-book-single[data-format="A5"] {
+  --paper-scale-mobile: 0.84;
 }
 
 .zine-book-single[data-dragging="true"] {

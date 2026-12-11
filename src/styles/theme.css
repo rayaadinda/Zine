@@ -98,11 +98,23 @@
   transform: scale(0.97);
 }
 
+.zine-book-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1.41421356;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
 .zine-book-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1.41421356;
   perspective: 1200px;
+}
+
+.zine-book-stage[data-format="A5"] {
+  width: 78%;
 }
 
 /* Pre-rendered static ambient drop shadows — opacity only on hover (never animate box-shadow) */

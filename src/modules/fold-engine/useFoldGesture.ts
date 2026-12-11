@@ -36,6 +36,8 @@ export interface UseFoldGestureOptions {
   unlockSound?: () => void;
   /** Ref to the interactive book container used to measure width & spine center. */
   bookRef: React.RefObject<HTMLElement | null>;
+  /** When true (e.g. while zoomed in for panning), disables page-fold pointer capture. */
+  disabled?: boolean;
 }
 
 interface ActiveDragState {
@@ -104,6 +106,7 @@ export function useFoldGesture({
   playSound,
   unlockSound,
   bookRef,
+  disabled = false,
 }: UseFoldGestureOptions): UseFoldGestureReturn {
   const clampedInitial = clamp(initialIndex, 0, Math.max(0, sheetCount));
   const [activeIndex, setActiveIndex] = useState<number>(clampedInitial);
@@ -126,6 +129,8 @@ export function useFoldGesture({
   playSoundRef.current = playSound;
   const unlockSoundRef = useRef(unlockSound);
   unlockSoundRef.current = unlockSound;
+  const disabledRef = useRef(disabled);
+  disabledRef.current = disabled;
   const sheetCountRef = useRef(sheetCount);
   sheetCountRef.current = sheetCount;
   const modeRef = useRef(mode);
@@ -406,6 +411,9 @@ export function useFoldGesture({
 
   const onPointerDown = useCallback(
     (e: ReactPointerEvent<HTMLElement>) => {
+      if (disabledRef.current) {
+        return;
+      }
       // Ignore secondary mouse buttons (right/middle click)
       if (e.pointerType === "mouse" && e.button !== 0) {
         return;

@@ -78,11 +78,12 @@ export function ZineCard({
         onClick={handleClick}
         className="zine-card-trigger group"
       >
-        {/* Physical Book Cover Frame */}
-        <div className="zine-book-stage">
-          {/* Static ambient shadows (opacity-only transition on hover) */}
-          <div className="zine-shadow-rest" aria-hidden="true" />
-          <div className="zine-shadow-lift" aria-hidden="true" />
+        {/* Physical Book Cover Frame inside uniform bottom-aligned shelf slot */}
+        <div className="zine-book-slot">
+          <div className="zine-book-stage" data-format={entry.format}>
+            {/* Static ambient shadows (opacity-only transition on hover) */}
+            <div className="zine-shadow-rest" aria-hidden="true" />
+            <div className="zine-shadow-lift" aria-hidden="true" />
 
           {/* Peeking inner-page previews; inner images lazy-mount on hover/focus */}
           {leftPeekThumb ? (
@@ -162,6 +163,7 @@ export function ZineCard({
             <div className="zine-spine-crease" aria-hidden="true" />
           </div>
         </div>
+      </div>
 
         {/* Clean Metadata Hierarchy (title first, quiet details below — zero eyebrow) */}
         <div className="mt-4 flex flex-col gap-1 px-0.5">

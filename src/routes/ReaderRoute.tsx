@@ -48,6 +48,11 @@ function parseInitialPageParam(searchParams: URLSearchParams): number | null {
   return parsed;
 }
 
+const ZOOM_STEPS = [1, 1.5, 2, 2.5] as const;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 2.5;
+const DOUBLE_CLICK_ZOOM = 1.85;
+
 interface CrossGutterModalProps {
   pair: CrossGutterPair;
   manifest: ZineManifest;
@@ -192,6 +197,8 @@ export function ReaderRoute(): React.ReactElement {
   const [bookSnapshot, setBookSnapshot] = useState<ZineBookStateSnapshot | null>(null);
 
   const bookRef = useRef<ZineBookHandle | null>(null);
+  const stageViewportRef = useRef<HTMLElement | null>(null);
+  const zoomLayerRef = useRef<HTMLDivElement | null>(null);
   const hasPlayedEntranceRef = useRef(false);
   const closingRef = useRef(false);
   const openUnfoldTimerRef = useRef<number | null>(null);
@@ -204,6 +211,113 @@ export function ReaderRoute(): React.ReactElement {
   const stageScaleX = useMotionValue(1);
   const stageScaleY = useMotionValue(1);
   const stageOpacity = useMotionValue(1);
+
+  // Zoom & Pan state + MotionValues (0 React re-renders during pan drag)
+  const [zoom, setZoom] = useState<number>(MIN_ZOOM);
+  const [isPanning, setIsPanning] = useState(false);
+  const zoomRef = useRef<number>(MIN_ZOOM);
+  zoomRef.current = zoom;
+  const zoomScale = useMotionValue(MIN_ZOOM);
+  const panX = useMotionValue(0);
+  const panY = useMotionValue(0);
+  const zoomAnimControlsRef = useRef<AnimationPlaybackControls[]>([]);
+  const panDragRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startPanX: number;
+    startPanY: number;
+  } | null>(null);
+  const lastViewIndexRef = useRef<number | null>(null);
+
+  const stopZoomAnimations = useCallback(() => {
+    for (const anim of zoomAnimControlsRef.current) {
+      anim.stop();
+    }
+    zoomAnimControlsRef.current = [];
+  }, []);
+
+  const clampPan = useCallback((x: number, y: number, targetZoom: number) => {
+    if (targetZoom <= MIN_ZOOM + 0.001) {
+      return { x: 0, y: 0 };
+    }
+    const el = zoomLayerRef.current;
+    const width = el?.offsetWidth || 720;
+    const height = el?.offsetHeight || 520;
+    const maxX = Math.max(48, (width * (targetZoom - 1)) / 2 + 48);
+    const maxY = Math.max(48, (height * (targetZoom - 1)) / 2 + 48);
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y)),
+    };
+  }, []);
+
+  const applyZoom = useCallback(
+    (
+      nextZoomRaw: number,
+      targetPan?: { x: number; y: number },
+      opts?: { immediate?: boolean },
+    ) => {
+      const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number(nextZoomRaw.toFixed(3))));
+      const resolvedPan =
+        nextZoom <= MIN_ZOOM + 0.001
+          ? { x: 0, y: 0 }
+          : clampPan(
+              targetPan?.x ?? panX.get(),
+              targetPan?.y ?? panY.get(),
+              nextZoom,
+            );
+
+      setZoom(nextZoom);
+      stopZoomAnimations();
+
+      if (opts?.immediate || prefersReducedMotion) {
+        if (prefersReducedMotion && !opts?.immediate) {
+          const easeTransition = { duration: 0.14, ease: [0.23, 1, 0.32, 1] as const };
+          zoomAnimControlsRef.current = [
+            animate(zoomScale, nextZoom, easeTransition),
+            animate(panX, resolvedPan.x, easeTransition),
+            animate(panY, resolvedPan.y, easeTransition),
+          ];
+        } else {
+          zoomScale.set(nextZoom);
+          panX.set(resolvedPan.x);
+          panY.set(resolvedPan.y);
+        }
+        return;
+      }
+
+      const springTransition = { type: "spring" as const, duration: 0.28, bounce: 0 };
+      zoomAnimControlsRef.current = [
+        animate(zoomScale, nextZoom, springTransition),
+        animate(panX, resolvedPan.x, springTransition),
+        animate(panY, resolvedPan.y, springTransition),
+      ];
+    },
+    [clampPan, panX, panY, prefersReducedMotion, stopZoomAnimations, zoomScale],
+  );
+
+  const handleZoomIn = useCallback(() => {
+    const current = zoomRef.current;
+    const nextStep = ZOOM_STEPS.find((step) => step > current + 0.05) ?? MAX_ZOOM;
+    applyZoom(nextStep);
+  }, [applyZoom]);
+
+  const handleZoomOut = useCallback(() => {
+    const current = zoomRef.current;
+    const prevStep =
+      [...ZOOM_STEPS].reverse().find((step) => step < current - 0.05) ?? MIN_ZOOM;
+    applyZoom(prevStep);
+  }, [applyZoom]);
+
+  const handleResetZoom = useCallback(
+    (opts?: { immediate?: boolean }) => {
+      panDragRef.current = null;
+      setIsPanning(false);
+      applyZoom(MIN_ZOOM, { x: 0, y: 0 }, opts);
+    },
+    [applyZoom],
+  );
 
   const stopFlipAnimations = useCallback(() => {
     for (const anim of flipAnimationsRef.current) {
@@ -220,6 +334,8 @@ export function ReaderRoute(): React.ReactElement {
     hasPlayedEntranceRef.current = false;
     closingRef.current = false;
     setIsClosing(false);
+    handleResetZoom({ immediate: true });
+    lastViewIndexRef.current = null;
 
     if (!slug) {
       setLoadStatus("not-found");
@@ -259,13 +375,19 @@ export function ReaderRoute(): React.ReactElement {
         window.clearTimeout(closeFinishTimerRef.current);
       }
       stopFlipAnimations();
+      stopZoomAnimations();
     };
-  }, [stopFlipAnimations]);
+  }, [stopFlipAnimations, stopZoomAnimations]);
 
   // Determine whether this load is arriving via shelf card FLIP or direct deep link
   const hasMatchingShelfOrigin = Boolean(
     origin && manifest && origin.slug === manifest.slug && initialPageParamRef.current === null,
   );
+
+  const hasNumberedInsideFront = Boolean(manifest?.insideFront?.pageNumber != null);
+  const totalNumberedPages = manifest
+    ? manifest.pages.length + (hasNumberedInsideFront ? 1 : 0)
+    : 0;
 
   // Initial view index when ZineBook mounts (or remounts on desktop <-> mobile resize)
   const initialViewIndex = useMemo(() => {
@@ -275,12 +397,22 @@ export function ReaderRoute(): React.ReactElement {
         return 0; // Start closed on front cover for shelf-to-stage FLIP + auto-unfold
       }
       if (initialPageParamRef.current !== null) {
-        return pageToViewIndex(initialPageParamRef.current, mode, manifest.pages.length);
+        return pageToViewIndex(
+          initialPageParamRef.current,
+          mode,
+          totalNumberedPages,
+          hasNumberedInsideFront,
+        );
       }
       return 0;
     }
-    return pageToViewIndex(currentPageNumberRef.current, mode, manifest.pages.length);
-  }, [hasMatchingShelfOrigin, manifest, mode]);
+    return pageToViewIndex(
+      currentPageNumberRef.current,
+      mode,
+      totalNumberedPages,
+      hasNumberedInsideFront,
+    );
+  }, [hasMatchingShelfOrigin, hasNumberedInsideFront, manifest, mode, totalNumberedPages]);
 
   // Shelf-to-stage FLIP open choreography (or calm direct-link fade-in)
   useLayoutEffect(() => {
@@ -362,6 +494,7 @@ export function ReaderRoute(): React.ReactElement {
     }
 
     stopFlipAnimations();
+    handleResetZoom();
 
     // Reverse book back to closed cover from live fold angle (interrupts mid-open cleanly)
     if (!prefersReducedMotion) {
@@ -403,6 +536,7 @@ export function ReaderRoute(): React.ReactElement {
     }, transitions.closeTotalMs);
   }, [
     clearOrigin,
+    handleResetZoom,
     manifest,
     navigate,
     origin,
@@ -422,6 +556,14 @@ export function ReaderRoute(): React.ReactElement {
   const handleBookStateChange = useCallback(
     (snapshot: ZineBookStateSnapshot) => {
       setBookSnapshot(snapshot);
+      if (
+        lastViewIndexRef.current !== null &&
+        lastViewIndexRef.current !== snapshot.viewIndex &&
+        zoomRef.current > MIN_ZOOM + 0.001
+      ) {
+        handleResetZoom();
+      }
+      lastViewIndexRef.current = snapshot.viewIndex;
       if (!manifest) return;
 
       // Close spread modal if user turns away from a cross-gutter plate
@@ -433,10 +575,12 @@ export function ReaderRoute(): React.ReactElement {
       currentPageNumberRef.current = pageNumber ?? 0;
 
       // Prefetch adjacent spreads using canonical spread index
+      const hasNumIfc = Boolean(manifest.insideFront?.pageNumber != null);
+      const totalNum = manifest.pages.length + (hasNumIfc ? 1 : 0);
       const spreadIdx =
         snapshot.mode === "spread"
           ? snapshot.viewIndex
-          : pageToViewIndex(pageNumber ?? 0, "spread", manifest.pages.length);
+          : pageToViewIndex(pageNumber ?? 0, "spread", totalNum, hasNumIfc);
       getCatalogSource().prefetchSpread(manifest, spreadIdx);
 
       // Silent URL ?p=N update (replaceState keeps browser Back pointing directly to "/")
@@ -454,10 +598,101 @@ export function ReaderRoute(): React.ReactElement {
         }
       }
     },
-    [manifest],
+    [handleResetZoom, manifest],
   );
 
-  // Keyboard navigation: ArrowLeft, ArrowRight, Home, End, M (mute), Escape (close)
+  // Trackpad pinch / Ctrl+Wheel zoom on the reading stage
+  useEffect(() => {
+    const viewport = stageViewportRef.current;
+    if (!viewport || loadStatus !== "ready") return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const delta = -e.deltaY * 0.006;
+      const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoomRef.current + delta));
+      applyZoom(next, undefined, { immediate: true });
+    };
+
+    viewport.addEventListener("wheel", onWheel, { passive: false });
+    return () => viewport.removeEventListener("wheel", onWheel);
+  }, [applyZoom, loadStatus]);
+
+  // Pan pointer handlers when zoomed in (> 100%)
+  const handleZoomPointerDown = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      if (zoomRef.current <= MIN_ZOOM + 0.001) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (panDragRef.current !== null) return;
+
+      stopZoomAnimations();
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if unsupported
+      }
+      panDragRef.current = {
+        pointerId: e.pointerId,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startPanX: panX.get(),
+        startPanY: panY.get(),
+      };
+      setIsPanning(true);
+    },
+    [panX, panY, stopZoomAnimations],
+  );
+
+  const handleZoomPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const active = panDragRef.current;
+      if (!active || active.pointerId !== e.pointerId) return;
+      const dx = e.clientX - active.startClientX;
+      const dy = e.clientY - active.startClientY;
+      const clamped = clampPan(active.startPanX + dx, active.startPanY + dy, zoomRef.current);
+      panX.set(clamped.x);
+      panY.set(clamped.y);
+    },
+    [clampPan, panX, panY],
+  );
+
+  const handleZoomPointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const active = panDragRef.current;
+    if (!active || active.pointerId !== e.pointerId) return;
+    panDragRef.current = null;
+    setIsPanning(false);
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // Ignore
+    }
+  }, []);
+
+  const handleZoomDoubleClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (spreadModalOpen) return;
+      if (zoomRef.current > MIN_ZOOM + 0.05) {
+        handleResetZoom();
+        return;
+      }
+      const el = zoomLayerRef.current;
+      if (!el) {
+        applyZoom(DOUBLE_CLICK_ZOOM);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const offsetX = -(e.clientX - centerX) * (DOUBLE_CLICK_ZOOM - 1);
+      const offsetY = -(e.clientY - centerY) * (DOUBLE_CLICK_ZOOM - 1);
+      applyZoom(DOUBLE_CLICK_ZOOM, { x: offsetX, y: offsetY });
+    },
+    [applyZoom, handleResetZoom, spreadModalOpen],
+  );
+
+  // Keyboard navigation: ArrowLeft, ArrowRight, Home, End, +, -, 0, M (mute), Escape (reset zoom -> close)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -475,6 +710,8 @@ export function ReaderRoute(): React.ReactElement {
         e.preventDefault();
         if (spreadModalOpen) {
           setSpreadModalOpen(false);
+        } else if (zoomRef.current > MIN_ZOOM + 0.001) {
+          handleResetZoom();
         } else {
           handleCloseToLibrary();
         }
@@ -483,7 +720,16 @@ export function ReaderRoute(): React.ReactElement {
 
       if (spreadModalOpen) return;
 
-      if (e.key === "ArrowRight") {
+      if (e.key === "=" || e.key === "+") {
+        e.preventDefault();
+        handleZoomIn();
+      } else if (e.key === "-" || e.key === "_") {
+        e.preventDefault();
+        handleZoomOut();
+      } else if (e.key === "0") {
+        e.preventDefault();
+        handleResetZoom();
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
         unlock();
         bookRef.current?.next();
@@ -507,7 +753,16 @@ export function ReaderRoute(): React.ReactElement {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [bookSnapshot, handleCloseToLibrary, spreadModalOpen, toggleMute, unlock]);
+  }, [
+    bookSnapshot,
+    handleCloseToLibrary,
+    handleResetZoom,
+    handleZoomIn,
+    handleZoomOut,
+    spreadModalOpen,
+    toggleMute,
+    unlock,
+  ]);
 
   const handleStageBackdropClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -587,11 +842,14 @@ export function ReaderRoute(): React.ReactElement {
             issueNumber={manifest.issueNumber}
             format={manifest.format}
             spreadLabel={bookSnapshot?.spreadLabel ?? "Cover"}
-            totalPages={manifest.pages.length}
+            totalPages={totalNumberedPages}
             canPrev={bookSnapshot?.canPrev ?? false}
             canNext={bookSnapshot?.canNext ?? true}
             isMuted={isMuted}
             isClosing={isClosing}
+            zoom={zoom}
+            canZoomIn={zoom < MAX_ZOOM - 0.01}
+            canZoomOut={zoom > MIN_ZOOM + 0.01}
             showViewSpreadPill={Boolean(
               mode === "single" && bookSnapshot?.crossGutterPair,
             )}
@@ -607,10 +865,14 @@ export function ReaderRoute(): React.ReactElement {
               bookRef.current?.next();
             }}
             onToggleMute={toggleMute}
+            onZoomIn={handleZoomIn}
+            onZoomOut={handleZoomOut}
+            onResetZoom={() => handleResetZoom()}
             onOpenSpreadModal={() => setSpreadModalOpen(true)}
           />
 
           <main
+            ref={stageViewportRef}
             className="zine-stage-viewport z-10"
             onClick={handleStageBackdropClick}
             aria-label={`${manifest.title} reader stage`}
@@ -626,14 +888,32 @@ export function ReaderRoute(): React.ReactElement {
                   opacity: stageOpacity,
                 }}
               >
-                <ZineBook
-                  key={`${manifest.slug}-${viewModeKey}`}
-                  ref={bookRef}
-                  manifest={manifest}
-                  mode={mode}
-                  initialViewIndex={initialViewIndex}
-                  onStateChange={handleBookStateChange}
-                />
+                <motion.div
+                  ref={zoomLayerRef}
+                  className="zine-zoom-layer"
+                  data-zoomed={zoom > MIN_ZOOM + 0.001 ? "true" : "false"}
+                  data-panning={isPanning ? "true" : "false"}
+                  style={{
+                    x: panX,
+                    y: panY,
+                    scale: zoomScale,
+                  }}
+                  onPointerDown={handleZoomPointerDown}
+                  onPointerMove={handleZoomPointerMove}
+                  onPointerUp={handleZoomPointerUp}
+                  onPointerCancel={handleZoomPointerUp}
+                  onDoubleClick={handleZoomDoubleClick}
+                >
+                  <ZineBook
+                    key={`${manifest.slug}-${viewModeKey}`}
+                    ref={bookRef}
+                    manifest={manifest}
+                    mode={mode}
+                    initialViewIndex={initialViewIndex}
+                    interactionsDisabled={zoom > MIN_ZOOM + 0.001}
+                    onStateChange={handleBookStateChange}
+                  />
+                </motion.div>
               </motion.div>
             </div>
           </main>

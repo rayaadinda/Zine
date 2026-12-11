@@ -145,7 +145,15 @@ export function buildBookSpreads(leaves: readonly BookLeaf[]): BookSpread[] {
  * Guarantees exact 1:1 parity with `pageToViewIndex(pageNumber, "single", totalPages)`.
  */
 export function buildSinglePages(manifest: ZineManifest): ZinePage[] {
-  const list: ZinePage[] = [manifest.cover, ...manifest.pages];
+  const list: ZinePage[] = [manifest.cover];
+  if (
+    manifest.insideFront &&
+    manifest.insideFront.pageNumber != null &&
+    manifest.insideFront.layout !== "blank"
+  ) {
+    list.push(manifest.insideFront);
+  }
+  list.push(...manifest.pages);
   if (manifest.backCover) {
     list.push(manifest.backCover);
   }
@@ -154,14 +162,16 @@ export function buildSinglePages(manifest: ZineManifest): ZinePage[] {
 
 /**
  * Maps a 1-based printed page number (`?p=N`, or `0` for cover) to the canonical view index:
- * - `"spread"` mode (desktop): 0 -> 0 (`[null, cover]`), 1 -> 1 (`[ifc, 01]`), 2|3 -> 2 (`[02, 03]`),
- *   4|5 -> 3 (`[04, 05]`), etc.
+ * - `"spread"` mode (desktop):
+ *    - Standard (`hasNumberedInsideFront = false`): 0 -> 0 (`[null, cover]`), 1 -> 1 (`[ifc, 01]`), 2|3 -> 2 (`[02, 03]`)
+ *    - Numbered IFC (`hasNumberedInsideFront = true`): 0 -> 0, 1|2 -> 1 (`[01, 02]`), 3|4 -> 2 (`[03, 04]`)
  * - `"single"` mode (mobile): 0 -> 0 (cover), k -> k (Page k).
  */
 export function pageToViewIndex(
   pageNumber: number,
   mode: ReaderViewMode,
   totalPages: number,
+  hasNumberedInsideFront = false,
 ): number {
   const safeTotal = Math.max(0, Math.floor(totalPages));
   if (!Number.isFinite(pageNumber) || pageNumber <= 0 || safeTotal === 0) {
@@ -175,6 +185,10 @@ export function pageToViewIndex(
 
   if (mode === "single") {
     return clampedPage;
+  }
+
+  if (hasNumberedInsideFront) {
+    return Math.ceil(clampedPage / 2);
   }
 
   // Spread mode: Page 1 -> Spread 1, Pages 2-3 -> Spread 2, Pages 4-5 -> Spread 3, ...
@@ -216,18 +230,23 @@ export function getCrossGutterPair(
   if (!page || page.pageNumber == null) {
     return null;
   }
-  const idx = manifest.pages.findIndex((p) => p.id === page.id);
+  const ordered =
+    manifest.insideFront?.pageNumber != null
+      ? [manifest.insideFront, ...manifest.pages]
+      : manifest.pages;
+
+  const idx = ordered.findIndex((p) => p.id === page.id);
   if (idx === -1) {
     return null;
   }
 
   if (page.layout === "spread-left") {
-    const right = manifest.pages[idx + 1];
+    const right = ordered[idx + 1];
     if (right && right.layout === "spread-right") {
       return { left: page, right };
     }
   } else if (page.layout === "spread-right") {
-    const left = manifest.pages[idx - 1];
+    const left = ordered[idx - 1];
     if (left && left.layout === "spread-left") {
       return { left, right: page };
     }
